@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/*
+ * Dark-mode-first theme (see CLAUDE.md section 6). :root holds the dark
+ * palette; [data-theme="light"] overrides it. The inline script in
+ * layout.tsx sets data-theme before paint to avoid a flash, defaulting to
+ * dark when the visitor has no stored preference and no light OS preference.
+ */
+:root {
+  --background: #0a0a0b;
+  --surface: #16161a;
+  --surface-raised: #1e1e24;
+  --foreground: #f2f2f4;
+  --border: #2c2c34;
+  --accent: #22c55e;
+  --accent-foreground: #06170c;
+  --danger: #f87171;
+  --success: #4ade80;
+  --muted: #9a9aa5;
+}
+
+[data-theme="light"] {
+  --background: #ffffff;
+  --surface: #f5f5f6;
+  --surface-raised: #ffffff;
+  --foreground: #16161a;
+  --border: #e2e2e6;
+  --accent: #16a34a;
+  --accent-foreground: #f0fdf4;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --muted: #6b6b76;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

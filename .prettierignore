@@ -1,0 +1,3 @@
+# VisualPT is a separate project/git repository living inside this folder
+# (see .gitignore) — never format its files from here.
+/VisualPT/
